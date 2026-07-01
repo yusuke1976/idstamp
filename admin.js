@@ -2,7 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebas
 import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 
-const ADMIN_PASSWORD = 'club-admin-2026'; // 主催者パスワード。変更する場合はここを編集
+const ADMIN_PASSWORD = 'admin-2026'; // 主催者パスワード。変更する場合はここを編集
 const SESSION_KEY = 'id_english_club_admin_authed';
 
 const firebaseApp = initializeApp(firebaseConfig);
