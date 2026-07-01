@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>主催者管理画面 | ID English Club</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="passport-cover">
+      <div class="cover-top">
+        <span class="cover-emblem">🛂</span>
+        <p class="cover-org">インフォメーション・ディベロプメント English Club</p>
+      </div>
+      <h1 class="cover-title">ADMIN<br><span>CONTROL</span></h1>
+    </header>
+
+    <section id="login-section" class="admin-panel">
+      <h2>管理者ログイン</h2>
+      <p class="admin-desc">主催者パスワードを入力してください。</p>
+      <input type="password" id="admin-pw-input" class="pin-input" placeholder="管理者パスワード">
+      <p id="admin-pw-error" class="pin-error" hidden>パスワードが正しくありません</p>
+      <button id="btn-admin-login" class="btn btn-primary">ログイン</button>
+    </section>
+
+    <section id="control-section" class="admin-panel" hidden>
+      <h2>🛂 入国審査PINの管理</h2>
+      <p class="admin-desc">学生がスタンプを押す際に入力する、現在の入国審査PINです。</p>
+
+      <div class="current-pin-box">
+        <span id="current-pin-display">------</span>
+        <span id="current-pin-updated" class="pin-updated"></span>
+      </div>
+
+      <label class="admin-label" for="new-pin-input">新しいPIN（4桁の数字）</label>
+      <input type="text" id="new-pin-input" class="pin-input" maxlength="4" inputmode="numeric" placeholder="0000">
+      <p id="set-pin-error" class="pin-error" hidden></p>
+      <p id="set-pin-success" class="pin-success" hidden>PINを更新しました</p>
+
+      <button id="btn-set-pin" class="btn btn-primary">このPINに更新する</button>
+      <button id="btn-admin-logout" class="btn btn-secondary">ログアウト</button>
+    </section>
+
+    <p class="admin-back"><a href="index.html">← スタンプカードに戻る</a></p>
+  </div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

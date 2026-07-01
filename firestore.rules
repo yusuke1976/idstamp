@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // PIN設定ドキュメントのみ読み書きを許可。
+    // 読み取りは学生アプリがPINを照合するために必要。
+    // 書き込みは admin.html の管理者パスワード認証(クライアント側)のみで守られている点に注意。
+    match /config/pin {
+      allow read: if true;
+      allow write: if request.resource.data.keys().hasOnly(['value', 'updatedAt'])
+                   && request.resource.data.value is string
+                   && request.resource.data.value.size() <= 8;
+    }
+
+    // それ以外は一切アクセス不可
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

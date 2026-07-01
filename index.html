@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Tour Passport | ID English Club</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sky">
+    <span class="cloud c1">☁️</span>
+    <span class="cloud c2">☁️</span>
+    <span class="cloud c3">☁️</span>
+    <span class="plane-deco">✈️</span>
+  </div>
+
+  <div class="container">
+    <!-- Passport cover header -->
+    <header class="passport-cover">
+      <div class="cover-top">
+        <span class="cover-emblem">🌍</span>
+        <p class="cover-org">インフォメーション・ディベロプメント English Club</p>
+      </div>
+      <h1 class="cover-title">WORLD TOUR<br><span>PASSPORT</span></h1>
+      <div class="cover-bottom">
+        <div class="cover-field">
+          <span class="cover-label">TRAVELER</span>
+          <span class="cover-value" id="traveler-name">Club Member</span>
+        </div>
+        <div class="cover-field">
+          <span class="cover-label">PASSPORT No.</span>
+          <span class="cover-value">IDC-<span id="card-num-val">001</span></span>
+        </div>
+        <div class="cover-field">
+          <span class="cover-label">ISSUED</span>
+          <span class="cover-value" id="issue-date"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Flight path progress -->
+    <section class="journey">
+      <div class="journey-head">
+        <p class="journey-title">✈️ あなたの旅 <span id="stamp-count">0</span>/<span id="stamp-max">10</span> 都市</p>
+        <p class="journey-miles"><span id="miles">0</span> マイル獲得</p>
+      </div>
+      <div class="flight-path">
+        <div class="flight-line"><div class="flight-line-fill" id="flight-fill"></div></div>
+        <div class="flight-plane" id="flight-plane">✈️</div>
+        <span class="flight-start">🛫 東京</span>
+        <span class="flight-end">🌏 世界一周</span>
+      </div>
+    </section>
+
+    <!-- Next destination boarding pass -->
+    <section class="boarding-pass" id="boarding-pass">
+      <div class="bp-stub">
+        <span class="bp-label">NEXT STOP</span>
+        <span class="bp-flag" id="bp-flag">🛫</span>
+      </div>
+      <div class="bp-main">
+        <p class="bp-city" id="bp-city">出発の準備はいいですか？</p>
+        <p class="bp-sub" id="bp-sub">「スタンプを押す」で最初の目的地へ出発！</p>
+        <p class="bp-phrase" id="bp-phrase"></p>
+      </div>
+    </section>
+
+    <!-- Passport stamp pages -->
+    <section class="stamp-grid" id="stamp-grid"></section>
+
+    <!-- Completion banner -->
+    <section class="reward-area" id="reward-area" hidden>
+      <div class="reward-banner">
+        <span class="reward-icon">🏆</span>
+        <div>
+          <p class="reward-title">世界一周 達成！</p>
+          <p class="reward-desc">全10都市を制覇しました。担当者に見せて記念品をゲット！</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Actions -->
+    <section class="actions">
+      <button id="btn-stamp" class="btn btn-primary">
+        <span class="btn-icon">🛂</span>
+        <span>スタンプを押す</span>
+      </button>
+      <button id="btn-reset" class="btn btn-secondary">リセット</button>
+    </section>
+
+    <!-- Travel log -->
+    <section class="history-area">
+      <h2>✈️ トラベルログ</h2>
+      <ul id="history-list" class="history-list">
+        <li class="history-empty">まだ旅は始まっていません</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- Admin PIN modal -->
+  <div id="admin-modal" class="modal" hidden>
+    <div class="modal-box">
+      <h3>🛂 入国審査 (管理者認証)</h3>
+      <p>スタンプを押すにはPINを入力してください。</p>
+      <input type="password" id="pin-input" class="pin-input" placeholder="PIN" maxlength="4" inputmode="numeric">
+      <p id="pin-error" class="pin-error" hidden>PINが正しくありません</p>
+      <div class="modal-actions">
+        <button id="btn-pin-ok" class="btn btn-primary">確認</button>
+        <button id="btn-pin-cancel" class="btn btn-secondary">キャンセル</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Destination arrival modal -->
+  <div id="arrival-modal" class="modal" hidden>
+    <div class="modal-box arrival-box">
+      <div class="arrival-flag" id="arrival-flag">🛬</div>
+      <p class="arrival-welcome">Welcome to</p>
+      <h3 class="arrival-city" id="arrival-city"></h3>
+      <p class="arrival-landmark" id="arrival-landmark"></p>
+      <div class="arrival-phrase" id="arrival-phrase"></div>
+      <p class="arrival-fact" id="arrival-fact"></p>
+      <button id="btn-arrival-ok" class="btn btn-primary">次の街へ ➜</button>
+    </div>
+  </div>
+
+  <!-- World tour complete modal -->
+  <div id="complete-modal" class="modal" hidden>
+    <div class="modal-box complete-box">
+      <div class="confetti-area">🎊🌍🎉</div>
+      <h3>WORLD TOUR COMPLETE!</h3>
+      <p>世界一周おめでとうございます！<br>全10都市を巡る英語の旅、お疲れさまでした。<br>この画面を担当者に見せてください。</p>
+      <button id="btn-complete-ok" class="btn btn-primary">🏆 旅を終える</button>
+    </div>
+  </div>
+
+  <p class="admin-link"><a href="admin.html">主催者用管理画面 →</a></p>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
